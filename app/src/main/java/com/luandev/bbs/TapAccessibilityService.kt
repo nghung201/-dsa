@@ -2,9 +2,11 @@ package com.luandev.bbs
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
+import android.content.Context
 import android.graphics.Path
-import android.view.accessibility.AccessibilityEvent
 import android.util.DisplayMetrics
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityEvent
 
 class TapAccessibilityService : AccessibilityService() {
     companion object {
@@ -29,6 +31,7 @@ class TapAccessibilityService : AccessibilityService() {
     }
 
     fun performConfirmedCenterTap() {
+        val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         val metrics = DisplayMetrics()
         @Suppress("DEPRECATION")
         windowManager.defaultDisplay.getRealMetrics(metrics)
